@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentriProxy | Operations Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-dashboard">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <header class="topbar dashboard-topbar">
+        <div class="brand">
+            <span class="brand-mark">SP</span>
+            <div>
+                <strong>SentriProxy</strong>
+                <span>Secure proxy control center</span>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme"></button>
+            <button id="logoutButton" class="ghost-button action-button" type="button" aria-label="Logout">
+                <span class="button-content">
+                    <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+                        <path d="M10 17l5-5-5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+                        <path d="M15 12H4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+                    </svg>
+                    <span class="button-label">Logout</span>
+                </span>
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard-layout">
+        <section class="hero-banner glass-card">
+            <div>
+                <p class="eyebrow">Live security posture</p>
+                <h1>Secure Data Proxy Dashboard</h1>
+                <p class="muted-copy">Monitor authenticated traffic, inspect proxy data, and manage role-based access from one responsive control surface.</p>
+            </div>
+            <div class="session-chip-group">
+                <div class="session-chip">
+                    <span>Signed in as</span>
+                    <strong id="sessionUser">-</strong>
+                </div>
+                <div class="session-chip">
+                    <span>Current role</span>
+                    <strong id="sessionRole">-</strong>
+                </div>
+                <div class="session-chip">
+                    <span>Permissions</span>
+                    <strong id="sessionPermissions">-</strong>
+                </div>
+                <div class="session-chip">
+                    <span>Last refresh</span>
+                    <strong id="lastUpdated">Waiting...</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="metric-card glass-card">
+                <span class="mini-label">Users</span>
+                <strong id="metricUsers">0</strong>
+                <p>Total platform accounts</p>
+            </article>
+            <article class="metric-card glass-card">
+                <span class="mini-label">Proxy Records</span>
+                <strong id="metricRecords">0</strong>
+                <p>Protected datasets available</p>
+            </article>
+            <article class="metric-card glass-card">
+                <span class="mini-label">Admins</span>
+                <strong id="metricAdmins">0</strong>
+                <p>Privileged operators</p>
+            </article>
+            <article class="metric-card glass-card">
+                <span class="mini-label">Standard Users</span>
+                <strong id="metricStandardUsers">0</strong>
+                <p>Scoped application consumers</p>
+            </article>
+        </section>
+
+        <section class="main-grid">
+            <section class="panel-column">
+                <article class="glass-card panel-card">
+                    <div class="panel-head">
+                        <div>
+                            <p class="eyebrow">Secure Query</p>
+                            <h2>Fetch protected proxy data</h2>
+                        </div>
+                        <span class="status-tag">JWT secured</span>
+                    </div>
+
+                    <div class="request-bar">
+                        <div class="field request-field">
+                            <label for="clientRef">Client reference</label>
+                            <input id="clientRef" type="text" value="CLIENT_1001" placeholder="CLIENT_1001">
+                        </div>
+                        <button id="fetchButton" class="primary-button" type="button">Fetch Data</button>
+                    </div>
+
+                    <p id="dashboardMessage" class="feedback" aria-live="polite"></p>
+
+                    <pre id="output" class="output-surface">Click "Fetch Data" to load proxy data.</pre>
+                </article>
+
+                <article class="glass-card panel-card">
+                    <div class="panel-head">
+                        <div>
+                            <p class="eyebrow">Live Activity</p>
+                            <h2>Recent proxy events</h2>
+                        </div>
+                        <button id="manualRefreshButton" class="ghost-button" type="button">Refresh</button>
+                    </div>
+                    <div id="activityList" class="activity-list"></div>
+                </article>
+            </section>
+
+            <section class="panel-column">
+                <article class="glass-card panel-card">
+                    <div class="panel-head">
+                        <div>
+                            <p class="eyebrow">Charts</p>
+                            <h2>Role distribution</h2>
+                        </div>
+                    </div>
+                    <canvas id="roleChart" height="240"></canvas>
+                    <div id="roleLegend" class="legend-grid"></div>
+                </article>
+
+                <article class="glass-card panel-card">
+                    <div class="panel-head">
+                        <div>
+                            <p class="eyebrow">Charts</p>
+                            <h2>Classification coverage</h2>
+                        </div>
+                    </div>
+                    <canvas id="classificationChart" height="240"></canvas>
+                    <div id="classificationLegend" class="legend-grid"></div>
+                </article>
+            </section>
+        </section>
+
+        <section id="userAccessNotice" class="glass-card panel-card access-notice hidden">
+            <div class="panel-head">
+                <div>
+                    <p class="eyebrow">User Access</p>
+                    <h2>Limited role permissions are active</h2>
+                </div>
+            </div>
+            <p class="muted-copy">Standard users can view live metrics and fetch permitted proxy data, but only administrators can manage platform accounts.</p>
+        </section>
+
+        <section id="adminPanel" class="glass-card panel-card hidden">
+            <div class="panel-head">
+                <div>
+                    <p class="eyebrow">Admin Console</p>
+                    <h2>User management</h2>
+                </div>
+                <span class="status-tag admin-tag">Admin only</span>
+            </div>
+
+            <form id="userForm" class="admin-form">
+                <input id="editingUserId" type="hidden">
+                <div class="field">
+                    <label for="managedUsername">Username</label>
+                    <input id="managedUsername" type="text" placeholder="new.user" required>
+                </div>
+                <div class="field">
+                    <label for="managedPassword">Password</label>
+                    <input id="managedPassword" type="password" placeholder="Minimum 8 characters">
+                </div>
+                <div class="field">
+                    <label for="managedRole">Role</label>
+                    <select id="managedRole">
+                        <option value="USER">USER</option>
+                        <option value="ADMIN">ADMIN</option>
+                    </select>
+                </div>
+                <div class="field permission-field">
+                    <label>Permissions</label>
+                    <div class="permission-grid">
+                        <label class="permission-option"><input type="checkbox" name="managedPermissions" value="DASHBOARD_VIEW" checked> Dashboard View</label>
+                        <label class="permission-option"><input type="checkbox" name="managedPermissions" value="PROXY_READ" checked> Proxy Read</label>
+                        <label class="permission-option"><input type="checkbox" name="managedPermissions" value="CONFIDENTIAL_READ"> Confidential Read</label>
+                        <label class="permission-option"><input type="checkbox" name="managedPermissions" value="USER_MANAGE"> User Manage</label>
+                    </div>
+                </div>
+                <div class="admin-actions">
+                    <button id="saveUserButton" class="primary-button" type="submit">Save User</button>
+                    <button id="cancelEditButton" class="ghost-button" type="button">Clear</button>
+                </div>
+            </form>
+
+            <p id="adminMessage" class="feedback" aria-live="polite"></p>
+
+            <div class="table-shell">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Permissions</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

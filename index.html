@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentriProxy | Secure Access Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-auth">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">SP</span>
+            <div>
+                <strong>SentriProxy</strong>
+                <span>Secure data orchestration</span>
+            </div>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme"></button>
+    </header>
+
+    <main class="auth-layout">
+        <section class="hero-panel">
+            <p class="eyebrow">Industry-ready secure proxy experience</p>
+            <h1>Modern authentication for a protected data gateway.</h1>
+            <p class="lede">
+                Sign in to access JWT-protected proxy data, live operational visibility, and role-based controls built for admins and standard users.
+            </p>
+            <div class="hero-metrics">
+                <article>
+                    <strong>JWT</strong>
+                    <span>Stateless secure sessions</span>
+                </article>
+                <article>
+                    <strong>RBAC</strong>
+                    <span>Admin and user scoped access</span>
+                </article>
+                <article>
+                    <strong>Live</strong>
+                    <span>Dashboard metrics with polling</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="auth-card glass-card">
+            <p class="eyebrow">Login</p>
+            <h2>Welcome back</h2>
+            <p class="muted-copy">Authenticate against the Spring Boot backend and store your JWT locally for secure API access.</p>
+
+            <form id="loginForm" class="form-grid">
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" autocomplete="username" placeholder="admin" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+                </div>
+
+                <button id="loginButton" class="primary-button" type="submit">Access Dashboard</button>
+            </form>
+
+            <p id="loginMessage" class="feedback" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
